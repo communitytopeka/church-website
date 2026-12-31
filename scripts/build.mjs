@@ -188,7 +188,7 @@ function layout(meta, body, url) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${process.env.BASE_PATH ? '<meta name="robots" content="noindex">' : ""}
+${process.env.BASE_PATH || meta.noindex ? '<meta name="robots" content="noindex">' : ""}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(meta.description || site.description)}">
 <link rel="canonical" href="${canonical}">
@@ -246,7 +246,7 @@ for (const file of walk(pagesDir).filter((f) => f.endsWith(".html"))) {
   const dest = outFor(url);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, withBase(layout(meta, body, url)));
-  if (url !== "/404.html") urls.push(url);
+  if (url !== "/404.html" && !meta.noindex) urls.push(url);
 }
 
 // sitemap, robots, CNAME
