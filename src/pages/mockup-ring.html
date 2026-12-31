@@ -169,26 +169,26 @@
 .mock-note { background: var(--charcoal); color: var(--bone); text-align: center; font-size: .9rem; padding: .6rem 1rem; }
 .mock-note a { color: var(--red); }
 .ring-hero { overflow: hidden; padding-top: 1rem; }
-.ring-stage { position: relative; height: clamp(560px, 50vw, 700px); }
+.ring-stage { position: relative; height: clamp(600px, 50vw, 700px); }
 .ring { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% 30%; }
-.ring-center { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); text-align: center; width: min(90vw, 760px); transition: opacity .5s, transform .5s; }
+.ring-center { position: absolute; left: 50%; top: 37%; transform: translate(-50%, -50%); text-align: center; width: min(90vw, 760px); transition: opacity .5s, transform .5s; }
 .ring-center h1 { font-size: clamp(3.2rem, 8.5vw, 7.6rem); margin: .3rem 0 0; line-height: .95; }
 .ring-center.dim { opacity: .18; transform: translate(-50%, -50%) scale(.96); }
-.disc { position: absolute; left: 50%; top: 47%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); transform-style: preserve-3d; cursor: pointer; padding: 0; border: 0; background: none; }
+.disc { position: absolute; left: 50%; top: 37%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); transform-style: preserve-3d; cursor: pointer; padding: 0; border: 0; background: none; }
 .disc-face, .disc-edge { position: absolute; inset: 0; border-radius: 50%; }
 .disc-face { overflow: hidden; box-shadow: 0 0 0 7px var(--bone), 0 0 0 9px rgba(40,40,40,.2), 0 24px 50px rgba(0,0,0,.18); background: var(--charcoal); }
 .disc-face svg, .disc-face img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .disc-edge { background: #c9c3b5; box-shadow: inset 0 0 0 4px #b3ac9c; }
 .disc.featured .disc-face { box-shadow: 0 0 0 9px var(--red), 0 40px 80px rgba(0,0,0,.35); }
-.ring-caption { position: absolute; left: 50%; top: 47%; width: min(92vw, 520px); text-align: center; opacity: 0; transform: translate(-50%, 0); transition: opacity .45s; pointer-events: none; z-index: 3000; }
+.ring-caption { position: absolute; left: 50%; top: 37%; width: min(92vw, 420px); text-align: left; opacity: 0; transform: translate(-50%, 0); transition: opacity .45s; pointer-events: none; z-index: 3000; }
 .ring-caption.show { opacity: 1; }
-.ring-quote { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.7rem, 3.2vw, 2.6rem); line-height: 1; margin: 0 0 .4rem; color: var(--charcoal); background: var(--bone);  box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ring-quote { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.7rem, 3.2vw, 2.6rem); line-height: 1; margin: 0 0 .4rem; color: var(--charcoal); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .ring-quote::before { content: "\201C"; color: var(--red); } .ring-quote::after { content: "\201D"; color: var(--red); }
 .ring-name { margin: .6rem 0 0; font-weight: 600; opacity: .75; }
-.ring-below { text-align: center; margin-top: 0; position: relative; z-index: 5; }
+.ring-below { text-align: center; margin-top: 3.5rem; position: relative; z-index: 5; }
 .ring-below .lead { margin: 0 auto 1.6rem; max-width: 620px; }
 .ring-below .btn-row, .ring-below .hero-facts { justify-content: center; }
-@media (max-width: 700px) { .ring-stage { height: 480px; } .ring-center h1 { font-size: clamp(2.6rem, 13vw, 4rem); } }
+@media (max-width: 700px) { .ring-caption { text-align: center; } .ring-stage { height: 560px; } .ring-center h1 { font-size: clamp(2.6rem, 13vw, 4rem); } }
 </style>
 
 <script>
@@ -237,10 +237,10 @@
   });
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let RX, RY, D, H; const BIG = 1.8;
+  let RX, RY, D, H, phoneLayout = false; const BIG = 1.8;
   const size = () => {
     const w = stage.clientWidth; H = stage.clientHeight;
-    const phone = w < 700;
+    const phone = w < 700; phoneLayout = phone;
     RX = phone ? w * 0.4 : Math.min(w * 0.44, 600);
     RY = phone ? RX * 0.7 : RX * 0.36;
     D = phone ? Math.max(56, w * 0.16) : Math.max(96, Math.min(w * 0.095, 140));
@@ -262,7 +262,7 @@
   };
   const show = (i) => {
     featured = i; capQ.textContent = stories[i].q; capN.textContent = stories[i].n;
-    cap.classList.add("show"); center.classList.add("dim");
+    cap.classList.add("show");
   };
   const hide = () => { featured = -1; cap.classList.remove("show"); center.classList.remove("dim"); };
 
@@ -279,7 +279,7 @@
       hover = d.i;
       hoverTimer = setTimeout(() => { if (hover === d.i && target === null && featured !== d.i) pick(0); }, 450);
     });
-    d.el.addEventListener("mouseleave", () => { clearTimeout(hoverTimer); if (hover === d.i) hover = -1; holdUntil = performance.now() + 1200; });
+    d.el.addEventListener("mouseleave", () => { clearTimeout(hoverTimer); if (hover === d.i) hover = -1; holdUntil = performance.now() + 500; });
     d.el.addEventListener("click", () => pick(5000));
     d.el.addEventListener("focus", () => pick(5000));
   });
@@ -303,8 +303,9 @@
       const p = d.pop;
       // books on a round shelf: edge-on at the very front and back, face-on as they swing past the sides
       const yaw = (a * 180 / Math.PI + 90) * (1 - p);
-      const px = x * (1 - p), py = y + (-D * 0.35 - y) * p, pz = z + p * (300 - z);
-      const sc = (1 + p * 0.75) / BIG;
+      // slides out at the front of the ring, below the headline, so the words stay readable
+      const px = x * (1 - p), py = y + (RY + D * 0.25 - y) * p, pz = z + p * (300 - z);
+      const sc = (1 + p * 0.5) / BIG;
       d.el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, ${pz.toFixed(1)}px) rotateY(${yaw.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
       d.el.style.zIndex = d.i === featured ? 2000 : Math.round(z + 1000);
       const depth = (z / 240 + 1) / 2;
@@ -312,7 +313,7 @@
       d.el.style.opacity = featured >= 0 && d.i !== featured ? 0.55 : 1;
     });
     // caption sits just under the featured disc
-    if (featured >= 0) cap.style.transform = `translate(-50%, ${(D * 0.62).toFixed(0)}px)`;
+    if (featured >= 0) cap.style.transform = phoneLayout ? `translate(-50%, ${(RY + D * 1.15).toFixed(0)}px)` : `translate(${(D * 0.95).toFixed(0)}px, ${(RY + D * 0.25 - 40).toFixed(0)}px)`;
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
