@@ -152,8 +152,8 @@ function launcher() {
       <li><a href="/visit/"><span>📍</span>Plan a visit</a></li>
       <li><a href="/kids/"><span>🧒</span>What about my kids?</a></li>
       <li><a href="/watch/"><span>▶️</span>Watch a sermon</a></li>
-      <li><a href="${site.forms.prayer}"><span>🙏</span>Share a prayer request</a></li>
-      <li><a href="${site.forms.contact}"><span>💬</span>Ask us a question</a></li>
+      <li><a href="${site.forms.prayer}" data-open-in-church-center-modal="true"><span>🙏</span>Share a prayer request</a></li>
+      <li><a href="${site.forms.contact}" data-open-in-church-center-modal="true"><span>💬</span>Ask us a question</a></li>
     </ul>
     <p class="launcher-foot">Sundays at ${site.serviceTime} &middot; ${site.address}</p>
   </div>
@@ -215,6 +215,7 @@ ${body}
 </main>
 ${footer()}
 ${meta.noLauncher ? "" : launcher()}
+<script src="https://js.churchcenter.com/modal/v1" defer></script>
 <script src="/assets/js/site.js?v=${site.version}" defer></script>
 </body>
 </html>`;
