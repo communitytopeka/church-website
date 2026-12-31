@@ -604,3 +604,8 @@ h3, .prose h2 { font-family: var(--font-sub); font-weight: 800; letter-spacing: 
 /* logo ball at 75% size */
 .s1 { width: 375px; height: 375px; right: 40px; top: 110px; }
 @media (max-width: 900px) { .s1 { width: 172px; height: 172px; right: -10px; top: 30px; } }
+/* mission marquee sits directly on top of the footer */
+.marquee-footer { margin-top: clamp(3rem, 7vw, 5rem); }
+.marquee-footer + .site-footer { margin-top: 0; }
+.section-green + .marquee-footer, .section-forest + .marquee-footer { margin-top: 0; }
+main:has(> section:last-child.section-green) + .marquee-footer, main:has(> section:last-child.section-forest) + .marquee-footer { margin-top: 0; }

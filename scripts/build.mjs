@@ -89,8 +89,8 @@ function header(active) {
 function footer() {
   const help = footerHelp.map((h) => `<li><a href="${h.href}">${h.label}</a></li>`).join("");
   return `
+<div class="marquee marquee-footer" aria-hidden="true"><div class="marquee-track"><span>Encounter God</span><span>Become a Disciple</span><span>Change the World</span><span>Encounter God</span><span>Become a Disciple</span><span>Change the World</span><span>Encounter God</span><span>Become a Disciple</span><span>Change the World</span><span>Encounter God</span><span>Become a Disciple</span><span>Change the World</span></div></div>
 <footer class="site-footer">
-  <div class="wave-top" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path data-wave d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z"/></svg></div>
   <div class="wrap footer-grid">
     <div>
       <img class="footer-logo" src="/assets/img/logo-full-light.png" alt="Community Church" width="800" height="166" loading="lazy">
