@@ -142,9 +142,9 @@ function launcher() {
   </button>
   <div class="launcher-panel" id="launcher-panel" data-launcher-panel role="dialog" aria-label="Welcome" hidden>
     <div class="launcher-head">
-      <span class="launcher-avatar" aria-hidden="true">J</span>
+      <img class="launcher-avatar" src="/assets/img/logo-circle.png" alt="" width="48" height="48">
       <div>
-        <p class="launcher-title">Welcome! I'm Pastor Jon.</p>
+        <p class="launcher-title">Welcome to Community!</p>
         <p class="launcher-sub">We'd love to meet you. Where would you like to start?</p>
       </div>
     </div>
