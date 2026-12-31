@@ -2,7 +2,6 @@
 <div class="mock-note">Mockup only. The live home page hasn't changed. Photos and stories here are placeholders. <a href="/">Back to the current home page</a></div>
 <section class="hero ring-hero">
   <div class="ring-bg" aria-hidden="true"></div><div class="ring-grain" aria-hidden="true"></div>
-  <div class="ring-script" aria-hidden="true"><span>community</span></div>
   <div class="ring-stage" id="ringStage" aria-label="Stories from people at Community Church">
     <div class="ring" id="ring">
     <div class="ring-center" id="ringCenter">
@@ -168,13 +167,6 @@
 </section>
 
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap");
-.ring-script { position: absolute; left: 0; right: 0; top: 41%; z-index: -1; text-align: center; pointer-events: none; }
-.ring-script span { display: inline-block; font-family: "Mrs Saint Delafield", cursive; font-size: clamp(6rem, 17vw, 15rem); line-height: 1; color: rgba(255,246,232,.82);
-  text-shadow: 0 0 18px rgba(255,236,210,.55), 0 0 60px rgba(255,140,90,.35); filter: blur(1.6px); animation: drift 22s ease-in-out infinite alternate; }
-@keyframes drift { 0% { transform: translate(-4%, 0) rotate(-4deg); } 50% { transform: translate(1%, -3%) rotate(-2deg); } 100% { transform: translate(5%, 2%) rotate(-5deg); } }
-@media (max-width: 700px) { .ring-script { top: 50%; } }
-@media (prefers-reduced-motion: reduce) { .ring-script span { animation-duration: 60s !important; animation-iteration-count: infinite !important; } }
 
 .mock-note { background: var(--charcoal); color: var(--bone); text-align: center; font-size: .9rem; padding: .6rem 1rem; }
 .mock-note a { color: var(--red); }
