@@ -592,3 +592,9 @@ h3, .prose h2 { font-family: var(--font-sub); font-weight: 800; letter-spacing: 
   background-size: cover; background-position: center;
 }
 .section-photo { background-image: none; }
+/* MidJourney linen behind the quiet Scripture section */
+.section-forest {
+  background-color: var(--forest);
+  background-image: linear-gradient(rgba(38,56,43,.6), rgba(38,56,43,.6)), url("../img/tex-forest.webp");
+  background-size: cover; background-position: center;
+}
