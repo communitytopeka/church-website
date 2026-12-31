@@ -266,14 +266,16 @@
   };
   const hide = () => { featured = -1; cap.classList.remove("show"); center.classList.remove("dim"); };
 
+  let stillSince = 0, moveAt = 0;
+  addEventListener("mousemove", () => { moveAt = performance.now(); }, { passive: true });
   discs.forEach((d) => {
-    const pick = (ms) => { target = frontAngle(d.i); show(d.i); holdUntil = performance.now() + ms; };
+    const pick = (ms) => { stillSince = performance.now(); target = frontAngle(d.i); show(d.i); holdUntil = performance.now() + ms; };
     // hover intent: only bring a picture forward if the mouse rests on it, and never mid-turn,
     // so pictures sliding under a still cursor don't set off a chain of spins
     let hoverTimer = 0;
     d.el.addEventListener("mouseenter", () => {
       clearTimeout(hoverTimer);
-      if (target !== null) return;
+      if (target !== null || moveAt < stillSince) return;   // the picture moved under a resting cursor
       hover = d.i;
       hoverTimer = setTimeout(() => { if (hover === d.i && target === null && featured !== d.i) pick(0); }, 450);
     });
