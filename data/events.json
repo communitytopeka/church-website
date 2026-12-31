@@ -1,49 +1,49 @@
 {
-  "updated": "2026-12-31T04:14:03.672Z",
+  "updated": "2026-12-31T04:17:41.466Z",
   "events": [
     {
       "id": "3827035",
-      "name": "I Want To Get Baptized! - Community Church",
-      "summary": "Baptism is the first step of obedience Jesus invites his followers into. If you want to follow Jesus and have never been baptized, this is your chance. Click register, fill out some information, and someone from our team",
+      "name": "I Want To Get Baptized!",
+      "dates": "",
+      "summary": "Baptism is the first step of obedience Jesus invites his followers into. If you want to follow Jesus and have never been baptized, this is your chance. Click register, fill out some information, and…",
       "image": "https://registrations.planningcenteronline.com/signups/3827035/logo",
       "starts_at": null,
       "ends_at": null,
       "all_day": false,
-      "url": "https://topeka.churchcenter.com/registrations/events/3827035",
-      "dates": ""
+      "url": "https://topeka.churchcenter.com/registrations/events/3827035"
     },
     {
       "id": "4048434",
-      "name": "21 Days of Faith 2027 - Community Church",
-      "summary": "21 Days of Faith January 3–23, 2027 Every January, we start the year the best way we know how: together, seeking God through prayer and fasting. Fasting isn't a diet, and it's not a way to twist God's arm. It's a way to ",
+      "name": "21 Days of Faith 2027",
+      "dates": "January 3–24, 2027",
+      "summary": "21 Days of Faith January 3–23, 2027 Every January, we start the year the best way we know how: together, seeking God through prayer and fasting. Fasting isn't a diet, and it's not a way to twist God's…",
       "image": "https://registrations.planningcenteronline.com/signups/4048434/logo",
       "starts_at": null,
       "ends_at": null,
       "all_day": false,
-      "url": "https://topeka.churchcenter.com/registrations/events/4048434",
-      "dates": ""
+      "url": "https://topeka.churchcenter.com/registrations/events/4048434"
     },
     {
       "id": "4051634",
-      "name": "Connect Class - February 2027 - Community Church",
-      "summary": "Connect Class runs for 6 Sundays in a row, right before church, from 8:30–9:30am in the Stone Chapel. This is where we get on the same page as a church family—grounded in the same gospel story, living out the same call t",
+      "name": "Connect Class - February 2027",
+      "dates": "February 7 – March 14, 2027",
+      "summary": "Connect Class runs for 6 Sundays in a row, right before church, from 8:30–9:30am in the Stone Chapel. This is where we get on the same page as a church family—grounded in the same gospel story, living…",
       "image": "https://registrations.planningcenteronline.com/signups/4051634/logo",
       "starts_at": null,
       "ends_at": null,
       "all_day": false,
-      "url": "https://topeka.churchcenter.com/registrations/events/4051634",
-      "dates": ""
+      "url": "https://topeka.churchcenter.com/registrations/events/4051634"
     },
     {
       "id": "3663749",
-      "name": "Membership Class Spring 2027 - Community Church",
-      "summary": "Membership Class is the next step in becoming a full-fledged member of Community Church! This class should not be taken until you have taken the Connect Class! (Haven't finished Connect Class? You can register for the ne",
+      "name": "Membership Class Spring 2027",
+      "dates": "May 2, 2027",
+      "summary": "Membership Class is the next step in becoming a full-fledged member of Community Church! This class should not be taken until you have taken the Connect Class! (Haven't finished Connect Class? You can…",
       "image": "https://registrations.planningcenteronline.com/signups/3663749/logo",
       "starts_at": null,
       "ends_at": null,
       "all_day": false,
-      "url": "https://topeka.churchcenter.com/registrations/events/3663749",
-      "dates": ""
+      "url": "https://topeka.churchcenter.com/registrations/events/3663749"
     }
   ]
 }
