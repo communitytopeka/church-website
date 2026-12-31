@@ -610,3 +610,4 @@ h3, .prose h2 { font-family: var(--font-sub); font-weight: 800; letter-spacing: 
 .section-green + .marquee-footer, .section-forest + .marquee-footer { margin-top: 0; }
 main:has(> section:last-child.section-green) + .marquee-footer, main:has(> section:last-child.section-forest) + .marquee-footer { margin-top: 0; }
 img.launcher-avatar { background: none; border-radius: 50%; box-shadow: 0 0 0 2px rgba(228,224,214,.35); }
+@media (prefers-reduced-motion: reduce) { .marquee .marquee-track { animation-duration: 45s !important; animation-iteration-count: infinite !important; } }
