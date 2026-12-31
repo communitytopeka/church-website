@@ -1,10 +1,11 @@
 <!--{"title": "Hero mockup: story ring", "noindex": true, "description": "Mockup of a home page hero with a rotating ring of stories."}-->
 <div class="mock-note">Mockup only. The live home page hasn't changed. Photos and stories here are placeholders. <a href="/">Back to the current home page</a></div>
 <section class="hero ring-hero">
+  <div class="ring-bg" aria-hidden="true"></div><div class="ring-grain" aria-hidden="true"></div>
   <div class="ring-stage" id="ringStage" aria-label="Stories from people at Community Church">
     <div class="ring" id="ring">
     <div class="ring-center" id="ringCenter">
-      <span class="eyebrow">Real stories from Topeka</span>
+      <span class="ring-kicker">real stories &middot; topeka, kansas</span>
       <h1>This could<br>be <em class="hl">you.</em></h1>
     </div>
     <div class="ring-caption" id="ringCaption" aria-live="polite">
@@ -189,6 +190,30 @@
 .ring-below .lead { margin: 0 auto 1.6rem; max-width: 620px; }
 .ring-below .btn-row, .ring-below .hero-facts { justify-content: center; }
 @media (max-width: 700px) { .ring-caption { text-align: center; } .ring-stage { height: 560px; } .ring-center h1 { font-size: clamp(2.6rem, 13vw, 4rem); } }
+
+/* vibey night version */
+.ring-hero { position: relative; background: #151414; color: var(--bone); padding-bottom: 4rem; isolation: isolate; }
+.ring-bg { position: absolute; inset: 0; z-index: -2; background: url(/assets/img/topeka-night.webp) center 70% / cover no-repeat; animation: kenburns 40s ease-in-out infinite alternate; }
+.ring-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(21,20,20,.15), rgba(21,20,20,.85) 75%), linear-gradient(180deg, rgba(21,20,20,.6), rgba(21,20,20,0) 30%, rgba(21,20,20,0) 70%, #151414); }
+.ring-grain { position: absolute; inset: -50%; z-index: -1; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1s steps(6) infinite; }
+@keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.14) translate(-1.5%, -1%); } }
+@keyframes grain { 0% { transform: translate(0,0); } 20% { transform: translate(-5%,3%); } 40% { transform: translate(4%,-6%); } 60% { transform: translate(-3%,5%); } 80% { transform: translate(6%,2%); } 100% { transform: translate(0,0); } }
+.ring-hero h1 { color: var(--bone); text-shadow: 0 6px 40px rgba(0,0,0,.5); }
+.ring-hero h1 .hl { color: var(--charcoal); }
+.ring-kicker { font-family: var(--font-sub, inherit); letter-spacing: .32em; font-size: .78rem; text-transform: lowercase; color: rgba(228,224,214,.75); }
+.ring-kicker::before { content: "// "; color: var(--red); letter-spacing: 0; }
+.ring-hero .ring-quote { color: var(--bone); }
+.ring-hero .ring-name { color: rgba(228,224,214,.7); opacity: 1; font-weight: 400; letter-spacing: .04em; text-transform: lowercase; }
+.ring-hero .lead { color: rgba(228,224,214,.85); }
+.ring-hero .hero-facts li { color: rgba(228,224,214,.8); }
+.ring-hero .btn-ghost { color: var(--bone); border-color: rgba(228,224,214,.5); background: rgba(228,224,214,.06); backdrop-filter: blur(6px); }
+.ring-hero .disc-face { box-shadow: 0 0 0 7px rgba(228,224,214,.9), 0 24px 60px rgba(0,0,0,.6); }
+.ring-hero .disc-edge { background: #9c968a; box-shadow: inset 0 0 0 4px #7d786e; }
+.ring-hero .disc.featured .disc-face { box-shadow: 0 0 0 9px var(--red), 0 0 90px rgba(255,82,51,.35), 0 40px 80px rgba(0,0,0,.6); }
+.ring-hero .disc-face::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.18), transparent 55%); mix-blend-mode: screen; }
+@media (prefers-reduced-motion: reduce) { .ring-bg, .ring-grain { animation: none !important; } }
 </style>
 
 <script>
@@ -309,7 +334,7 @@
       d.el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, ${pz.toFixed(1)}px) rotateY(${yaw.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
       d.el.style.zIndex = d.i === featured ? 2000 : Math.round(z + 1000);
       const depth = (z / 240 + 1) / 2;
-      d.el.style.filter = `brightness(${(0.6 + 0.4 * depth + p * 0.1).toFixed(3)}) saturate(${(0.6 + 0.4 * depth).toFixed(3)})`;
+      d.el.style.filter = `brightness(${(0.35 + 0.65 * depth + p * 0.1).toFixed(3)}) saturate(${(0.5 + 0.5 * depth).toFixed(3)}) blur(${((1 - depth) * 1.6 * (1 - p)).toFixed(2)}px)`;
       d.el.style.opacity = featured >= 0 && d.i !== featured ? 0.55 : 1;
     });
     // caption sits just under the featured disc
