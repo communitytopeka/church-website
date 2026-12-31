@@ -268,8 +268,16 @@
 
   discs.forEach((d) => {
     const pick = (ms) => { target = frontAngle(d.i); show(d.i); holdUntil = performance.now() + ms; };
-    d.el.addEventListener("mouseenter", () => { hover = d.i; pick(0); });
-    d.el.addEventListener("mouseleave", () => { hover = -1; holdUntil = performance.now() + 1200; });
+    // hover intent: only bring a picture forward if the mouse rests on it, and never mid-turn,
+    // so pictures sliding under a still cursor don't set off a chain of spins
+    let hoverTimer = 0;
+    d.el.addEventListener("mouseenter", () => {
+      clearTimeout(hoverTimer);
+      if (target !== null) return;
+      hover = d.i;
+      hoverTimer = setTimeout(() => { if (hover === d.i && target === null && featured !== d.i) pick(0); }, 450);
+    });
+    d.el.addEventListener("mouseleave", () => { clearTimeout(hoverTimer); if (hover === d.i) hover = -1; holdUntil = performance.now() + 1200; });
     d.el.addEventListener("click", () => pick(5000));
     d.el.addEventListener("focus", () => pick(5000));
   });
@@ -277,8 +285,8 @@
   const tick = (now) => {
     const dt = Math.min(50, now - last); last = now;
     if (target !== null) {
-      angle += (target - angle) * Math.min(1, dt * 0.004);
-      if (Math.abs(target - angle) < 0.002) { angle = target; target = null; if (hover < 0) holdUntil = Math.max(holdUntil, now + 3000); }
+      angle += (target - angle) * Math.min(1, dt * 0.0016);
+      if (Math.abs(target - angle) < 0.003) { angle = target; target = null; if (hover < 0) holdUntil = Math.max(holdUntil, now + 3000); }
     } else if (hover < 0 && now > holdUntil) {
       if (featured >= 0) { hide(); nextPause = now + (reduce ? 3000 : 4500); }
       else if (now > nextPause) { const i = reduce ? (featured + 1 + N) % N : nextUp(); target = frontAngle(i); show(i); }
