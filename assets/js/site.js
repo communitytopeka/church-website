@@ -154,7 +154,7 @@
   });
   function confetti() {
     if (reduceMotion) return;
-    const colors = ["#e3a646", "#1d3a2a", "#a9c3a5", "#e57a5a", "#f7f2e8"];
+    const colors = ["#FF5233", "#282828", "#E4E0D6", "#26382B", "#FFFFFF"];
     for (let i = 0; i < 120; i++) {
       const c = document.createElement("span");
       c.className = "confetti";

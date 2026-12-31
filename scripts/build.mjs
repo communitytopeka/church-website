@@ -199,11 +199,11 @@ ${process.env.BASE_PATH ? '<meta name="robots" content="noindex">' : ""}
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${site.url}assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1d3a2a">
+<meta name="theme-color" content="#282828">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v=${site.version}">
 ${url === "/" ? `<script type="application/ld+json">${jsonLd()}</script>` : ""}
 ${meta.head || ""}
