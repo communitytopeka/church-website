@@ -598,3 +598,6 @@ h3, .prose h2 { font-family: var(--font-sub); font-weight: 800; letter-spacing: 
   background-image: linear-gradient(rgba(38,56,43,.6), rgba(38,56,43,.6)), url("../img/tex-forest.webp");
   background-size: cover; background-position: center;
 }
+/* engraved rough sphere replaces the blob + separate C */
+.s1 .shape-inner { background: url("../img/sphere-engraved.webp") center / contain no-repeat; border-radius: 50%; animation-duration: 16s; }
+.hero-c { display: none; }
