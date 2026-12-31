@@ -84,11 +84,21 @@ async function fromHtml() {
   log("HTML length:", html.length);
   const ids = [...new Set([...html.matchAll(/\/registrations\/events\/(\d+)/g)].map((m) => m[1]))];
   log("Event ids found in HTML:", ids);
+  if (debug && ids[0]) {
+    const i = html.indexOf(`/registrations/events/${ids[0]}`);
+    log("LIST SNIPPET:", html.slice(Math.max(0, i - 1500), i + 2500));
+    const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).filter((t) => /starts_at|startsAt|signup_time/i.test(t));
+    log("SCRIPTS WITH DATES:", scripts.map((t) => t.slice(0, 3000)));
+  }
   if (!ids.length) throw new Error("no event links found in HTML");
   const events = [];
   for (const id of ids) {
     const url = `${ORG}/registrations/events/${id}`;
     const page = await get(url);
+    if (debug && id === ids[0]) {
+      const k = page.search(/starts_at|startsAt|ld\+json|datetime/i);
+      log("EVENT PAGE DATE SNIPPET:", k >= 0 ? page.slice(Math.max(0, k - 800), k + 1500) : "(none)");
+    }
     const title = meta(page, "og:title") || decode((page.match(/<title>([^<]*)<\/title>/i) || [])[1]).replace(/\s*[|\-–]\s*Church Center.*$/i, "");
     events.push({
       id,
