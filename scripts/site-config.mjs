@@ -4,7 +4,7 @@ export const site = {
   url: "https://communitytopeka.com/",
   // Set to "communitytopeka.com" on launch day (writes the CNAME file).
   customDomain: "",
-  version: "20261231b",
+  version: "20261231c",
   description:
     "Community Church is a church in Topeka, Kansas, across from Washburn University. Sundays at 10 AM. Find your people, find your purpose.",
   serviceTime: "10 AM",

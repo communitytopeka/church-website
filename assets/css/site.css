@@ -558,3 +558,14 @@ h3, .prose h2 { font-family: var(--font-sub); font-weight: 800; letter-spacing: 
   .s3 { width: 54px; height: 54px; right: 52%; top: 40px; bottom: auto; }
   .s5 { display: none; }
 }
+/* real logo files */
+.brand-logo { height: 50px; width: auto; transition: transform .5s var(--ease-spring); }
+.brand:hover .brand-logo { transform: scale(1.03); }
+.footer-logo { width: 220px; height: auto; margin-bottom: 1.2rem; }
+.hero-c { width: 290px; right: 105px; top: 290px; font-size: 0; text-shadow: none; filter: drop-shadow(0 30px 40px rgba(0,0,0,.35)); }
+.hero-c img { width: 100%; height: auto; }
+.launcher-icon img { width: 30px; height: auto; }
+@media (max-width: 900px) {
+  .hero-c { width: 120px; right: 4px; top: 66px; }
+  .brand-logo { height: 34px; }
+}

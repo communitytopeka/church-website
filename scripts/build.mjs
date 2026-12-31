@@ -73,8 +73,7 @@ function header(active) {
 <header class="site-header" data-header>
   <div class="wrap header-inner">
     <a class="brand" href="/" data-logo aria-label="${esc(site.name)} home">
-      <span class="brand-mark" aria-hidden="true">C</span>
-      <span class="brand-name">Community<span>Church</span></span>
+      <img class="brand-logo" src="/assets/img/logo-full-dark.png" alt="Community Church" width="800" height="166">
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
       <span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
@@ -94,7 +93,7 @@ function footer() {
   <div class="wave-top" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path data-wave d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z"/></svg></div>
   <div class="wrap footer-grid">
     <div>
-      <p class="footer-brand">Community Church</p>
+      <img class="footer-logo" src="/assets/img/logo-full-light.png" alt="Community Church" width="800" height="166" loading="lazy">
       <p>Sundays at ${site.serviceTime}<br>${site.address}<br>${site.cityStateZip}</p>
       <p>Across the street from Washburn University.</p>
       <p><a href="${site.mapsUrl}">Get directions</a></p>
@@ -137,7 +136,7 @@ function launcher() {
   <div class="launcher-scrim" data-launcher-scrim></div>
   <div class="launcher-bubble" data-launcher-bubble role="status">Hey, new here? 👋</div>
   <button class="launcher-button" data-launcher-button aria-expanded="false" aria-controls="launcher-panel">
-    <span class="launcher-icon" aria-hidden="true">C</span>
+    <span class="launcher-icon" aria-hidden="true"><img src="/assets/img/logo-c-bone.png" alt=""></span>
     <span class="launcher-close" aria-hidden="true">&times;</span>
     <span class="sr-only">Open welcome menu</span>
   </button>
@@ -200,7 +199,8 @@ ${process.env.BASE_PATH ? '<meta name="robots" content="noindex">' : ""}
 <meta property="og:image" content="${site.url}assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#282828">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
