@@ -601,3 +601,6 @@ h3, .prose h2 { font-family: var(--font-sub); font-weight: 800; letter-spacing: 
 /* engraved rough sphere replaces the blob + separate C */
 .s1 .shape-inner { background: url("../img/sphere-engraved.webp") center / contain no-repeat; border-radius: 50%; animation-duration: 16s; }
 .hero-c { display: none; }
+/* logo ball at 75% size */
+.s1 { width: 375px; height: 375px; right: 40px; top: 110px; }
+@media (max-width: 900px) { .s1 { width: 172px; height: 172px; right: -10px; top: 30px; } }
