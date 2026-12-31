@@ -576,3 +576,8 @@ h3, .prose h2 { font-family: var(--font-sub); font-weight: 800; letter-spacing: 
   background: linear-gradient(rgba(40,40,40,.55), rgba(40,40,40,.72)), url("../img/bg-circles.webp") center / cover no-repeat;
   transform: translate3d(var(--x,0), var(--y,0), 0) scale(1.05); transition: transform 0.9s var(--ease-out);
 }
+/* MidJourney spheres */
+.s2 .shape-inner, .s5 .shape-inner { background: url("../img/sphere-red.webp") center / contain no-repeat; }
+.s4 .shape-inner { background: url("../img/sphere-bone.webp") center / contain no-repeat; }
+.s2, .s4, .s5 { filter: drop-shadow(0 24px 30px rgba(0,0,0,.22)); }
+.page-hero::after { background: url("../img/sphere-bone.webp") center / contain no-repeat; border-radius: 50%; opacity: .9; }
