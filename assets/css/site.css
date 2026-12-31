@@ -569,3 +569,10 @@ h3, .prose h2 { font-family: var(--font-sub); font-weight: 800; letter-spacing: 
   .hero-c { width: 120px; right: 4px; top: 66px; }
   .brand-logo { height: 34px; }
 }
+/* MidJourney texture behind dark sections */
+.section-photo { overflow: hidden; }
+.section-bg {
+  position: absolute; inset: -60px; z-index: -2;
+  background: linear-gradient(rgba(40,40,40,.55), rgba(40,40,40,.72)), url("../img/bg-circles.webp") center / cover no-repeat;
+  transform: translate3d(var(--x,0), var(--y,0), 0) scale(1.05); transition: transform 0.9s var(--ease-out);
+}

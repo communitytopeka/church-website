@@ -54,6 +54,18 @@
     }
   }
 
+  /* ---------- slow background drift inside sections ---------- */
+  const bgs = document.querySelectorAll("[data-parallax]");
+  if (bgs.length && !reduceMotion) {
+    const drift = () => bgs.forEach((el) => {
+      const r = el.parentElement.getBoundingClientRect();
+      const off = (r.top + r.height / 2 - window.innerHeight / 2) * -0.12;
+      el.style.setProperty("--y", `${off.toFixed(1)}px`);
+    });
+    window.addEventListener("scroll", () => requestAnimationFrame(drift), { passive: true });
+    drift();
+  }
+
   /* ---------- tilt cards toward the cursor ---------- */
   if (finePointer && !reduceMotion) {
     document.querySelectorAll(".tilt").forEach((el) => {
