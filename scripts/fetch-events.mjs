@@ -32,6 +32,8 @@ const decode = (s) =>
     .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ")
     .replace(/\s+/g, " ").trim();
 
+const clip = (t, n = 200) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n)).replace(/[,;:.\-–—]+$/, "") + "…");
+
 const meta = (html, prop) => {
   const re = new RegExp(`<meta[^>]+(?:property|name)=["']${prop}["'][^>]*content=["']([^"']*)["']`, "i");
   const re2 = new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]*(?:property|name)=["']${prop}["']`, "i");
@@ -68,7 +70,7 @@ async function fromJson() {
     return {
       id: String(e.id),
       name: decode(a.name),
-      summary: decode(a.summary || a.description_text || "").slice(0, 220),
+      summary: clip(decode(a.summary || a.description_text || "")),
       image: a.logo_url || a.image_url || a.logo?.url || "",
       starts_at: t?.starts_at || a.starts_at || null,
       ends_at: t?.ends_at || a.ends_at || null,
@@ -82,28 +84,30 @@ async function fromJson() {
 async function fromHtml() {
   const html = await get(LIST_URL);
   log("HTML length:", html.length);
-  const ids = [...new Set([...html.matchAll(/\/registrations\/events\/(\d+)/g)].map((m) => m[1]))];
-  log("Event ids found in HTML:", ids);
-  if (debug && ids[0]) {
-    const i = html.indexOf(`/registrations/events/${ids[0]}`);
-    log("LIST SNIPPET:", html.slice(Math.max(0, i - 1500), i + 2500));
-    const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).filter((t) => /starts_at|startsAt|signup_time/i.test(t));
-    log("SCRIPTS WITH DATES:", scripts.map((t) => t.slice(0, 3000)));
+  // Each public event is an <article> card holding its link, name (h3) and date line (p).
+  const cards = new Map();
+  for (const chunk of html.split(/<article\b/).slice(1)) {
+    const id = (chunk.match(/href="\/registrations\/events\/(\d+)"/) || [])[1];
+    if (!id || cards.has(id)) continue;
+    const h3 = (chunk.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) || [])[1];
+    const afterH3 = h3 ? chunk.slice(chunk.indexOf(h3) + h3.length) : "";
+    const p = (afterH3.match(/<p[^>]*>([\s\S]*?)<\/p>/) || [])[1];
+    cards.set(id, { name: decode(h3?.replace(/<[^>]+>/g, "")), dates: decode(p?.replace(/<[^>]+>/g, "")) });
   }
+  const ids = cards.size ? [...cards.keys()] : [...new Set([...html.matchAll(/\/registrations\/events\/(\d+)/g)].map((m) => m[1]))];
+  log("Event ids found in HTML:", ids);
   if (!ids.length) throw new Error("no event links found in HTML");
   const events = [];
   for (const id of ids) {
     const url = `${ORG}/registrations/events/${id}`;
     const page = await get(url);
-    if (debug && id === ids[0]) {
-      const k = page.search(/starts_at|startsAt|ld\+json|datetime/i);
-      log("EVENT PAGE DATE SNIPPET:", k >= 0 ? page.slice(Math.max(0, k - 800), k + 1500) : "(none)");
-    }
     const title = meta(page, "og:title") || decode((page.match(/<title>([^<]*)<\/title>/i) || [])[1]).replace(/\s*[|\-–]\s*Church Center.*$/i, "");
+    const card = cards.get(id) || {};
     events.push({
       id,
-      name: title,
-      summary: meta(page, "og:description").slice(0, 220),
+      name: card.name || title.replace(/\s+-\s+Community Church$/i, ""),
+      dates: card.dates || "",
+      summary: clip(meta(page, "og:description")),
       image: meta(page, "og:image"),
       starts_at: null,
       ends_at: null,
@@ -134,8 +138,8 @@ async function main() {
   const cleaned = events
     .filter((e) => e.name)
     .filter((e) => !e.ends_at || new Date(e.ends_at).getTime() > now - 864e5)
-    .map((e) => ({ ...e, dates: dateRange(e.starts_at, e.ends_at, e.all_day) }))
-    .sort((a, b) => (a.starts_at ? new Date(a.starts_at) : Infinity) - (b.starts_at ? new Date(b.starts_at) : Infinity));
+    .map((e) => ({ ...e, dates: e.dates || dateRange(e.starts_at, e.ends_at, e.all_day) }));
+  // Keep Church Center's own order.
 
   const next = JSON.stringify({ updated: new Date().toISOString(), events: cleaned }, null, 2) + "\n";
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
