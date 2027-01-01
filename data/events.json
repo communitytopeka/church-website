@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T04:17:41.466Z",
+  "updated": "2027-01-01T14:05:22.537Z",
   "events": [
     {
       "id": "3827035",
@@ -44,6 +44,17 @@
       "ends_at": null,
       "all_day": false,
       "url": "https://topeka.churchcenter.com/registrations/events/3663749"
+    },
+    {
+      "id": "3717197",
+      "name": "Church Staycation 2027",
+      "dates": "June 16–19, 2027",
+      "summary": "You asked. We listened. Staycation will return in 2027. Details to come. June 16–19, 2027 Early Bird: $50/individual, $100/family REGISTRATION CLOSES: TBD",
+      "image": "https://registrations.planningcenteronline.com/signups/3717197/logo",
+      "starts_at": null,
+      "ends_at": null,
+      "all_day": false,
+      "url": "https://topeka.churchcenter.com/registrations/events/3717197"
     }
   ]
 }
